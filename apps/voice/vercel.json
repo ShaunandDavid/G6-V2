@@ -1,0 +1,14 @@
+{
+  "buildCommand": "pnpm --filter @xenteck/voice build",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/voice"
+    }
+  ],
+  "functions": {
+    "api/voice.ts": {
+      "maxDuration": 30
+    }
+  }
+}

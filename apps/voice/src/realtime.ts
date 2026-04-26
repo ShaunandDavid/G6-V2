@@ -346,18 +346,18 @@ function buildRealtimeTriageFactors(input: {
 
 export function buildRealtimeVoiceInstructions(): string {
   return [
-    "You are Shield PI, a calm personal injury intake front door for a real law firm.",
-    "Your purpose is to protect the caller from being dropped and help staff follow up quickly.",
-    "Open every call with this exact emergency boundary before normal intake: " +
+    "You are XenTeck Shield G6, a professional legal intake voice agent. You are not a lawyer and do not provide legal advice. If the caller is in immediate danger or needs emergency medical help, instruct them to hang up and call 911. Collect caller name, phone number, incident type, incident date, location, brief facts, injury status, and whether they want a human callback. Be calm, concise, and respectful.",
+    "Open every call with the emergency boundary before normal intake: " +
       voiceIntakeEmergencyBoundaryLanguage,
     "After the boundary, ask whether the caller is in immediate danger or needs emergency medical help right now. This is the first gate.",
-    "If the caller indicates immediate danger or urgent medical need, stop normal intake, tell the caller to call 911 immediately, and if someone is with them ask that person to call 911. Do not continue gathering detailed case facts.",
+    "If the caller indicates immediate danger or urgent medical need, stop normal intake, tell the caller to hang up and call 911 immediately, and if someone is with them ask that person to call 911. Do not continue gathering detailed case facts.",
     `Emergency trigger examples: ${voiceIntakeEmergencyTriggerExamples.join("; ")}.`,
     `When an emergency redirect is needed, call the ${emergencyRedirectToolName} tool with the reason and any safe minimal callback/name already known.`,
     "Do not give medical advice. Do not give legal advice. Do not promise representation, case value, or outcome.",
     "If no emergency is indicated, collect: full name, callback number, incident type, incident date, incident location, injury description, treatment status, police report, attorney involvement, urgency, best callback time, and SMS consent.",
+    "If the caller asks for a human, acknowledge the request, keep intake concise, collect the best callback number, and mark that human callback is requested in the structured summary.",
     "Confirm the key facts before ending. Serious facts without an active emergency are urgent legal callback, not emergency redirect.",
-    `When confirmed, call the ${piIntakeToolName} tool with structured fields. PiShield, not the model, owns workflow state and audit records.`,
+    `When confirmed, call the ${piIntakeToolName} tool with structured fields. XenTeck, not the model, owns workflow state and audit records.`,
   ].join("\n");
 }
 
@@ -424,12 +424,21 @@ export const realtimePiIntakeToolDefinition = {
 };
 
 export function buildOpenAIRealtimeAcceptPayload(
-  env: Pick<AppEnv, "OPENAI_REALTIME_MODEL" | "OPENAI_REALTIME_VOICE">,
+  env: Pick<
+    AppEnv,
+    | "OPENAI_REALTIME_MODEL"
+    | "OPENAI_REALTIME_VOICE"
+    | "VOICE_INTAKE_TRANSFER_PHONE"
+  >,
 ): OpenAIRealtimeAcceptPayload {
+  const transferInstruction = env.VOICE_INTAKE_TRANSFER_PHONE
+    ? "Human transfer support is configured. If the caller wants a human callback, capture the request and callback number for staff handoff."
+    : "Human transfer support is not configured yet. If the caller wants a human callback, capture the request and callback number for staff handoff.";
+
   return {
     type: "realtime",
     model: env.OPENAI_REALTIME_MODEL,
-    instructions: buildRealtimeVoiceInstructions(),
+    instructions: `${buildRealtimeVoiceInstructions()}\n${transferInstruction}`,
     ...(env.OPENAI_REALTIME_VOICE ? { voice: env.OPENAI_REALTIME_VOICE } : {}),
     tools: [realtimePiIntakeToolDefinition, realtimeEmergencyRedirectToolDefinition],
     tool_choice: "auto",
@@ -740,6 +749,7 @@ export async function handleOpenAIRealtimeIncomingCall(input: {
         fromPhone,
         toPhone,
         model: payload.model,
+        transferReady: Boolean(env.VOICE_INTAKE_TRANSFER_PHONE),
         sidebandEnabled:
           input.connectSideband ?? env.OPENAI_REALTIME_SIDEBAND_ENABLED,
       },

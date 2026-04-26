@@ -19,6 +19,13 @@ import {
   type RealtimeToolCallResult,
 } from "./realtime";
 
+class OpenAIWebhookVerificationError extends Error {
+  constructor(message = "Invalid OpenAI webhook signature") {
+    super(message);
+    this.name = "OpenAIWebhookVerificationError";
+  }
+}
+
 function jsonResponse(
   response: ServerResponse,
   statusCode: number,
@@ -69,10 +76,33 @@ function createVerifiedWebhookParser() {
   });
 
   return async (body: string, headers: IncomingHttpHeaders) => {
-    const event = await Promise.resolve(
-      client.webhooks.unwrap(body, toHeaders(headers)),
-    );
+    let event: unknown;
+    try {
+      event = await Promise.resolve(
+        client.webhooks.unwrap(body, toHeaders(headers)),
+      );
+    } catch {
+      throw new OpenAIWebhookVerificationError();
+    }
     return openAIRealtimeIncomingCallEventSchema.parse(event);
+  };
+}
+
+function getHealthPayload() {
+  const env = getAppEnv();
+  return {
+    ok: true,
+    app: "xenteck-voice",
+    env: {
+      OPENAI_API_KEY: Boolean(env.OPENAI_API_KEY),
+      OPENAI_WEBHOOK_SECRET: Boolean(env.OPENAI_WEBHOOK_SECRET),
+      VOICE_RELAY_PUBLIC_BASE_URL: Boolean(env.VOICE_RELAY_PUBLIC_BASE_URL),
+      VOICE_INTAKE_TRANSFER_PHONE: Boolean(env.VOICE_INTAKE_TRANSFER_PHONE),
+      TWILIO_ACCOUNT_SID: Boolean(env.TWILIO_ACCOUNT_SID),
+      TWILIO_AUTH_TOKEN: Boolean(env.TWILIO_AUTH_TOKEN),
+      TWILIO_VOICE_FROM: Boolean(env.TWILIO_VOICE_FROM),
+      TWILIO_SMS_FROM: Boolean(env.TWILIO_SMS_FROM),
+    },
   };
 }
 
@@ -164,45 +194,83 @@ export function createVoiceServer(
     ) => Promise<unknown>;
   } = {},
 ) {
-  const api = createSidebandConnector(
-    options.api ?? createOpenAIRealtimeHttpApi(getAppEnv()),
-  );
-  const parseWebhook = options.parseWebhook ?? createVerifiedWebhookParser();
+  let api: OpenAIRealtimeApi | undefined;
+  let parseWebhook:
+    | ((body: string, headers: IncomingHttpHeaders) => Promise<unknown>)
+    | undefined;
+
+  function getApi() {
+    api ??= createSidebandConnector(
+      options.api ?? createOpenAIRealtimeHttpApi(getAppEnv()),
+    );
+    return api;
+  }
+
+  function getWebhookParser() {
+    parseWebhook ??= options.parseWebhook ?? createVerifiedWebhookParser();
+    return parseWebhook;
+  }
 
   return createServer((request, response) => {
-    void (async () => {
-      const url = new URL(
-        request.url ?? "/",
-        `http://${request.headers.host ?? "localhost"}`,
-      );
-
-      if (request.method === "GET" && url.pathname === "/health") {
-        jsonResponse(response, 200, { ok: true, service: "xenteck-voice" });
-        return;
-      }
-
-      if (
-        request.method === "POST" &&
-        url.pathname === "/webhooks/openai/realtime"
-      ) {
-        const body = await readBody(request);
-        const event = openAIRealtimeIncomingCallEventSchema.parse(
-          await parseWebhook(body, request.headers),
-        );
-        const result = await handleOpenAIRealtimeIncomingCall({ event, api });
-        log("info", "voice.openai_realtime.webhook_processed", result);
-        emptyResponse(response, 200);
-        return;
-      }
-
-      jsonResponse(response, 404, { error: "not_found" });
-    })().catch((error) => {
-      log("error", "voice.request_failed", {
-        error: error instanceof Error ? error.message : "unknown_error",
-      });
-      jsonResponse(response, 500, { error: "voice_request_failed" });
-    });
+    void handleVoiceRequest(request, response, { getApi, getWebhookParser });
   });
+}
+
+export async function handleVoiceRequest(
+  request: IncomingMessage,
+  response: ServerResponse,
+  options: {
+    getApi?: () => OpenAIRealtimeApi;
+    getWebhookParser?: () => (
+      body: string,
+      headers: IncomingHttpHeaders,
+    ) => Promise<unknown>;
+  } = {},
+) {
+  try {
+    const url = new URL(
+      request.url ?? "/",
+      `http://${request.headers.host ?? "localhost"}`,
+    );
+
+    if (request.method === "GET" && url.pathname === "/health") {
+      jsonResponse(response, 200, getHealthPayload());
+      return;
+    }
+
+    if (
+      request.method === "POST" &&
+      url.pathname === "/webhooks/openai/realtime"
+    ) {
+      const api = options.getApi?.() ?? createSidebandConnector(
+        createOpenAIRealtimeHttpApi(getAppEnv()),
+      );
+      const parseWebhook =
+        options.getWebhookParser?.() ?? createVerifiedWebhookParser();
+      const body = await readBody(request);
+      const event = openAIRealtimeIncomingCallEventSchema.parse(
+        await parseWebhook(body, request.headers),
+      );
+      const result = await handleOpenAIRealtimeIncomingCall({
+        event,
+        api,
+      });
+      log("info", "voice.openai_realtime.webhook_processed", result);
+      emptyResponse(response, 200);
+      return;
+    }
+
+    jsonResponse(response, 404, { error: "not_found" });
+  } catch (error) {
+    log("error", "voice.request_failed", {
+      error: error instanceof Error ? error.message : "unknown_error",
+    });
+    if (error instanceof OpenAIWebhookVerificationError) {
+      jsonResponse(response, 401, { error: "invalid_signature" });
+      return;
+    }
+    jsonResponse(response, 500, { error: "voice_request_failed" });
+  }
 }
 
 export async function startVoiceServer() {
