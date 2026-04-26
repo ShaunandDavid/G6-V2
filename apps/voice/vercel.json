@@ -2,6 +2,10 @@
   "buildCommand": "pnpm --filter @xenteck/voice build",
   "rewrites": [
     {
+      "source": "/api/twilio-voice",
+      "destination": "/api/twilio-voice"
+    },
+    {
       "source": "/(.*)",
       "destination": "/api/voice"
     }
