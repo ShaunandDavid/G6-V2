@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "allowJs": false,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@xenteck/core": ["packages/core/src/index.ts"],
+      "@xenteck/db": ["packages/db/src/index.ts"],
+      "@xenteck/ui": ["packages/ui/src/index.tsx"],
+      "@xenteck/auth": ["packages/auth/src/index.ts"],
+      "@xenteck/audit": ["packages/audit/src/index.ts"],
+      "@xenteck/compliance": ["packages/compliance/src/index.ts"],
+      "@xenteck/workflows": ["packages/workflows/src/index.ts"],
+      "@xenteck/ai": ["packages/ai/src/index.ts"],
+      "@xenteck/integrations": ["packages/integrations/src/index.ts"],
+      "@xenteck/config": ["packages/config/src/index.ts"],
+      "@xenteck/observability": ["packages/observability/src/index.ts"]
+    }
+  }
+}

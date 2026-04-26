@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="3660" viewBox="0 0 1800 3660">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#102624" flood-opacity="0.16"/></filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#344542"/></marker>
+</defs>
+<rect width="1800" height="3660" fill="#f4efe4"/>
+<rect x="44" y="38" width="1712" height="120" rx="36" fill="#104f43"/>
+<text x="900" y="82" text-anchor="middle" font-size="40" font-weight="900" fill="#fffaf0">PiShield Voice Intake Wall Map</text>
+<text x="900" y="126" text-anchor="middle" font-size="23" font-weight="700" fill="#fffaf0">Caller safety first. Legal intake second. Audit everything.</text>
+
+<rect x="690" y="210" width="420" height="74" rx="40" fill="#092b2f" filter="url(#shadow)"/>
+<text x="900.0" y="229.3" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800" fill="#fff7e8">Caller dials law firm</text>
+<text x="900.0" y="264.7" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800" fill="#fff7e8">number</text>
+<line x1="900" y1="284" x2="900" y2="330" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<polygon points="900,330.0 1080.0,405 900,480.0 720.0,405" fill="#fff8e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="900" y="405.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">Business hours?</text>
+<line x1="760" y1="450" x2="560" y2="570" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="660.0" y="494.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">Yes</text>
+<polygon points="520,565.0 700.0,640 520,715.0 340.0,640" fill="#fff8e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="520" y="625.84" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">Firm-first ring</text>
+<text x="520" y="654.1600000000001" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">enabled?</text>
+<line x1="340" y1="690" x2="255" y2="825" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="297.5" y="741.5" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">Yes</text>
+<rect x="86" y="825" width="330" height="92" rx="24" fill="#edf7f1" stroke="#0f6d5d" stroke-width="4" filter="url(#shadow)"/>
+<text x="251.0" y="854.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Ring firm/front desk</text>
+<text x="251.0" y="887.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">for configured seconds</text>
+<line x1="520" y1="715" x2="520" y2="815" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="520.0" y="749.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">No</text>
+<polygon points="520,827.5 670.0,895 520,962.5 370.0,895" fill="#fff8e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="520" y="895.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">Did firm answer?</text>
+<line x1="360" y1="950" x2="250" y2="1080" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="305.0" y="999.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">Yes</text>
+<rect x="86" y="1080" width="330" height="92" rx="24" fill="#eef4fb" stroke="#2f65a0" stroke-width="4" filter="url(#shadow)"/>
+<text x="251.0" y="1109.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Human front desk handles</text>
+<text x="251.0" y="1142.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">call</text>
+<line x1="900" y1="480" x2="1190" y2="620" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1045.0" y="534.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">No</text>
+<rect x="1105" y="620" width="350" height="92" rx="24" fill="#fff7e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="1280.0" y="649.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">After-hours protection</text>
+<text x="1280.0" y="682.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">mode</text>
+<line x1="1190" y1="712" x2="990" y2="965" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<line x1="670" y1="950" x2="860" y2="1035" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="765.0" y="976.5" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">No</text>
+<rect x="705" y="1035" width="390" height="92" rx="24" fill="#f9faf7" stroke="#092b2f" stroke-width="4" filter="url(#shadow)"/>
+<text x="900.0" y="1064.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">PiShield overflow voice</text>
+<text x="900.0" y="1097.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">intake</text>
+
+<line x1="900" y1="1127" x2="900" y2="1205" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<polygon points="900,1205.0 1115.0,1280 900,1355.0 685.0,1280" fill="#fff8e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="900" y="1265.84" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">OpenAI Realtime SIP</text>
+<text x="900" y="1294.1599999999999" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">enabled and healthy?</text>
+<line x1="735" y1="1335" x2="510" y2="1475" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="622.5" y="1389.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">Yes</text>
+<rect x="310" y="1475" width="390" height="110" rx="24" fill="#eaf6f1" stroke="#0f6d5d" stroke-width="4" filter="url(#shadow)"/>
+<text x="505.0" y="1513.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Primary: Twilio SIP</text>
+<text x="505.0" y="1546.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">trunk to OpenAI Realtime</text>
+<line x1="1065" y1="1335" x2="1290" y2="1475" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1177.5" y="1389.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">No</text>
+<rect x="1105" y="1475" width="390" height="110" rx="24" fill="#fff7e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="1300.0" y="1513.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Fallback: Twilio/TwiML</text>
+<text x="1300.0" y="1546.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Gather on Vercel</text>
+<line x1="505" y1="1585" x2="770" y2="1715" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<line x1="1300" y1="1585" x2="1030" y2="1715" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+
+<rect x="640" y="1715" width="520" height="84" rx="40" fill="#092b2f" filter="url(#shadow)"/>
+<text x="900.0" y="1739.3" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800" fill="#fff7e8">Emergency check: first</text>
+<text x="900.0" y="1774.7" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800" fill="#fff7e8">intake gate</text>
+<line x1="900" y1="1799" x2="900" y2="1875" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<rect x="520" y="1875" width="760" height="120" rx="24" fill="#fff8e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="900.0" y="1906.68" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">Say exact 911 boundary: if immediate danger or</text>
+<text x="900.0" y="1935.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">emergency medical help right now, hang up and</text>
+<text x="900.0" y="1963.3200000000002" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">call 911</text>
+<line x1="900" y1="1995" x2="900" y2="2075" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<polygon points="900,2075.0 1135.0,2150 900,2225.0 665.0,2150" fill="#fff8e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="900" y="2121.68" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">Immediate danger or</text>
+<text x="900" y="2150.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">emergency medical</text>
+<text x="900" y="2178.3199999999997" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">need?</text>
+<line x1="665" y1="2200" x2="390" y2="2360" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="527.5" y="2264.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">Yes</text>
+<rect x="180" y="2360" width="420" height="120" rx="24" fill="#fdecec" stroke="#a63a3a" stroke-width="4" filter="url(#shadow)"/>
+<text x="390.0" y="2386.96" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Emergency redirect: tell</text>
+<text x="390.0" y="2420.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">caller to call 911 now and</text>
+<text x="390.0" y="2453.04" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">stop intake</text>
+<line x1="390" y1="2480" x2="520" y2="2630" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<rect x="320" y="2630" width="430" height="112" rx="24" fill="#fdecec" stroke="#a63a3a" stroke-width="4" filter="url(#shadow)"/>
+<text x="535.0" y="2669.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Record emergency_redirect on</text>
+<text x="535.0" y="2702.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">voice session + audit trail</text>
+<line x1="1135" y1="2200" x2="1330" y2="2360" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1232.5" y="2264.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">No</text>
+<rect x="1110" y="2360" width="440" height="112" rx="24" fill="#f9faf7" stroke="#092b2f" stroke-width="4" filter="url(#shadow)"/>
+<text x="1330.0" y="2399.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">No emergency support / no</text>
+<text x="1330.0" y="2432.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">legal advice boundary</text>
+<line x1="1330" y1="2472" x2="1330" y2="2610" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+
+<rect x="1070" y="2610" width="520" height="84" rx="40" fill="#092b2f" filter="url(#shadow)"/>
+<text x="1330.0" y="2634.3" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800" fill="#fff7e8">Structured PI intake</text>
+<text x="1330.0" y="2669.7000000000003" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="800" fill="#fff7e8">conversation</text>
+<line x1="1330" y1="2694" x2="1330" y2="2775" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<rect x="1080" y="2775" width="250" height="90" rx="24" fill="#f9faf7" stroke="#9aa7a1" stroke-width="4" filter="url(#shadow)"/>
+<text x="1205.0" y="2820.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Identity + callback</text>
+<rect x="1355" y="2775" width="250" height="90" rx="24" fill="#f9faf7" stroke="#9aa7a1" stroke-width="4" filter="url(#shadow)"/>
+<text x="1480.0" y="2820.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Incident facts</text>
+<line x1="1205" y1="2865" x2="1205" y2="2945" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<line x1="1480" y1="2865" x2="1480" y2="2945" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<rect x="1080" y="2945" width="250" height="90" rx="24" fill="#f9faf7" stroke="#9aa7a1" stroke-width="4" filter="url(#shadow)"/>
+<text x="1205.0" y="2990.0" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Injury + treatment</text>
+<rect x="1355" y="2945" width="250" height="90" rx="24" fill="#f9faf7" stroke="#9aa7a1" stroke-width="4" filter="url(#shadow)"/>
+<text x="1480.0" y="2973.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Police + attorney</text>
+<text x="1480.0" y="3006.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">status</text>
+<line x1="1330" y1="3035" x2="1330" y2="3115" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<rect x="1110" y="3115" width="440" height="92" rx="24" fill="#f9faf7" stroke="#9aa7a1" stroke-width="4" filter="url(#shadow)"/>
+<text x="1330.0" y="3144.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Urgency + callback time +</text>
+<text x="1330.0" y="3177.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">SMS consent</text>
+<line x1="1330" y1="3207" x2="1330" y2="3280" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+
+<polygon points="1330,3280.0 1545.0,3355 1330,3430.0 1115.0,3355" fill="#fff8e6" stroke="#c58a17" stroke-width="4" filter="url(#shadow)"/>
+<text x="1330" y="3340.84" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">Urgent legal callback</text>
+<text x="1330" y="3369.1600000000003" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="700" fill="#08282b">or normal intake?</text>
+<line x1="1115" y1="3405" x2="900" y2="3510" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1007.5" y="3441.5" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">Urgent</text>
+<rect x="640" y="3510" width="360" height="92" rx="24" fill="#eaf6f1" stroke="#0f6d5d" stroke-width="4" filter="url(#shadow)"/>
+<text x="820.0" y="3539.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Staff queue: urgent</text>
+<text x="820.0" y="3572.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">callback</text>
+<line x1="1330" y1="3430" x2="1330" y2="3510" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1330.0" y="3454.0" text-anchor="middle" font-size="20" font-weight="700" fill="#344542">Normal</text>
+<rect x="1120" y="3510" width="420" height="92" rx="24" fill="#eef4fb" stroke="#2f65a0" stroke-width="4" filter="url(#shadow)"/>
+<text x="1330.0" y="3539.48" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">Persist lead, triage, workflow,</text>
+<text x="1330.0" y="3572.52" text-anchor="middle" dominant-baseline="middle" font-size="28" font-weight="700" fill="#08282b">handoff, SMS consent</text>
+<text x="900" y="3630" text-anchor="middle" font-size="24" font-weight="900" fill="#092b2f">Emergency redirect is not urgent legal callback. Emergency redirect stops intake and points to 911.</text>
+</svg>

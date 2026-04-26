@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Install, verify, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pisheild
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pisheild"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pisheild
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pisheild
+      SECURE_INTAKE_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pisheild
+      DATABASE_POOL_MAX: "5"
+      DATABASE_IDLE_TIMEOUT_MS: "10000"
+      DATABASE_CONNECTION_TIMEOUT_MS: "5000"
+      SESSION_SECRET: ci-session-secret-for-pisheild-32-plus-chars
+      ENCRYPTION_KEY: ci-encryption-key-for-pisheild-32-plus-chars
+      AUDIT_SIGNING_KEY: ci-audit-signing-key-for-pisheild-32-plus-chars
+      APP_BASE_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_NAME: XenTeck Shield PI
+      SMS_PROVIDER: local
+      VOICE_PROVIDER: local
+      EMAIL_PROVIDER: local
+      OBJECT_STORAGE_PROVIDER: local
+      CALENDAR_PROVIDER: local
+      ESIGN_PROVIDER: local
+      PG_BOSS_SCHEMA: pgboss
+      DEMO_MODE: "false"
+      SECURE_INTAKE_BUCKET: secure-intake-ci
+      SECURE_INTAKE_SIGNING_SECRET: ci-secure-intake-signing-secret
+      DEFAULT_PUBLIC_TENANT_KEY: shield-demo
+      DEFAULT_TIMEZONE: America/Detroit
+      VOICE_INTAKE_TENANT_KEY: shield-demo
+      VOICE_INTAKE_OFFICE_KEY: atlanta-intake
+      VOICE_INTAKE_TRANSFER_ENABLED: "false"
+      VOICE_INTAKE_DEFAULT_STATE: GA
+      OPENAI_REALTIME_SIP_ENABLED: "false"
+      OPENAI_REALTIME_SIDEBAND_ENABLED: "true"
+      VOICE_RELAY_PORT: "8787"
+      VOICE_RELAY_PUBLIC_BASE_URL: http://localhost:8787
+      VOICE_RELAY_FALLBACK_URL: http://localhost:3000/api/voice/inbound
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.14.0 --activate
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply database schema
+        run: pnpm db:push
+
+      - name: Seed local verification data
+        run: pnpm seed:demo
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit and integration tests
+        run: pnpm test -- --maxWorkers=1 --no-file-parallelism
+
+      - name: Build all packages and apps
+        run: pnpm build
+

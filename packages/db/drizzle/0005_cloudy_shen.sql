@@ -1,0 +1,1 @@
+ALTER TABLE "app"."workflow_runs" ALTER COLUMN "idempotency_key" SET DATA TYPE text;

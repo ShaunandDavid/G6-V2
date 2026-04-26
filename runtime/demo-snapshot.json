@@ -1,0 +1,295 @@
+{
+  "leads": [
+    {
+      "id": "00000000-0000-0000-0000-000000001001",
+      "organizationId": "00000000-0000-0000-0000-000000000001",
+      "officeId": "00000000-0000-0000-0000-000000000011",
+      "firstName": "Avery",
+      "lastName": "Cole",
+      "phone": "+14045550121",
+      "email": "avery@example.com",
+      "status": "qualified",
+      "sourceChannel": "paid_search",
+      "sourceName": "Google Ads",
+      "campaign": "PI Atlanta - Auto",
+      "keyword": "car accident lawyer near me",
+      "accidentDate": "2026-03-18",
+      "accidentType": "motor_vehicle",
+      "jurisdictionState": "GA",
+      "injurySeverity": "serious",
+      "treatmentStatus": "ongoing",
+      "liabilityClarity": "clear",
+      "insuranceKnowledge": "partial",
+      "representationStatus": "unrepresented",
+      "statuteConcern": false,
+      "incidentSummary": "Rear-end collision with ambulance transport and ongoing orthopedic care.",
+      "urgencyScore": 84,
+      "qualificationCategory": "likely_qualified",
+      "assignedUserId": "00000000-0000-0000-0000-000000000101",
+      "responseDueAt": "2026-04-23T18:00:36.793Z",
+      "firstContactAt": "2026-04-23T17:30:36.793Z",
+      "createdAt": "2026-04-23T17:08:36.793Z",
+      "updatedAt": "2026-04-23T17:43:36.793Z"
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001002",
+      "organizationId": "00000000-0000-0000-0000-000000000001",
+      "officeId": "00000000-0000-0000-0000-000000000011",
+      "firstName": "Jordan",
+      "lastName": "Miles",
+      "phone": "+14045550122",
+      "email": "jordan@example.com",
+      "status": "acknowledged",
+      "sourceChannel": "after_hours_voice",
+      "sourceName": "After-Hours Overflow",
+      "campaign": "Night Coverage",
+      "accidentDate": "2026-03-21",
+      "accidentType": "slip_and_fall",
+      "jurisdictionState": "GA",
+      "injurySeverity": "moderate",
+      "treatmentStatus": "evaluated",
+      "liabilityClarity": "uncertain",
+      "insuranceKnowledge": "unknown",
+      "representationStatus": "unrepresented",
+      "statuteConcern": true,
+      "incidentSummary": "Restaurant slip and fall with head injury, ER visit, photos available.",
+      "urgencyScore": 72,
+      "qualificationCategory": "urgent_review",
+      "assignedUserId": "00000000-0000-0000-0000-000000000105",
+      "responseDueAt": "2026-04-23T17:58:36.793Z",
+      "createdAt": "2026-04-23T17:47:36.793Z",
+      "updatedAt": "2026-04-23T17:51:36.793Z"
+    }
+  ],
+  "calls": [
+    {
+      "id": "00000000-0000-0000-0000-000000002001",
+      "organizationId": "00000000-0000-0000-0000-000000000001",
+      "officeId": "00000000-0000-0000-0000-000000000011",
+      "provider": "local",
+      "callSid": "CADEMO1",
+      "fromPhone": "+14045550121",
+      "toPhone": "+14045550000",
+      "direction": "inbound",
+      "answered": false,
+      "durationSeconds": 0,
+      "ringDurationSeconds": 24,
+      "occurredAt": "2026-04-23T17:46:36.793Z",
+      "sourceChannel": "after_hours_voice"
+    }
+  ],
+  "triageAssessments": [
+    {
+      "id": "00000000-0000-0000-0000-000000003001",
+      "leadId": "00000000-0000-0000-0000-000000001001",
+      "category": "likely_qualified",
+      "urgencyScore": 84,
+      "qualificationScore": 88,
+      "statuteConcern": false,
+      "factors": [
+        {
+          "label": "Liability",
+          "value": "Rear-end collision",
+          "impact": "positive",
+          "rationale": "Police report and rear-end fact pattern support fault."
+        }
+      ],
+      "summary": "Clear liability, active treatment, and strong damages profile.",
+      "staffEditable": true,
+      "reviewedByUserId": "00000000-0000-0000-0000-000000000101",
+      "reviewedAt": "2026-04-23T17:40:36.793Z"
+    }
+  ],
+  "voiceIntakeSessions": [
+    {
+      "id": "4acfbaa2-ec20-42a8-8e24-b3b750c107fd",
+      "organizationId": "00000000-0000-0000-0000-000000000001",
+      "officeId": "00000000-0000-0000-0000-000000000011",
+      "callSid": "rtc_emergency_123",
+      "fromPhone": "+14045550199",
+      "toPhone": "+14045550000",
+      "status": "emergency_redirected",
+      "currentStep": "completed",
+      "collectedFields": {
+        "callbackNumber": "+14045550199",
+        "emergencyRedirect": true,
+        "emergencyReason": "Caller said they are having trouble breathing and need an ambulance right now.",
+        "shortSummary": "Caller said they are having trouble breathing and need an ambulance right now."
+      },
+      "transcript": [
+        {
+          "stepKey": "greeting",
+          "speaker": "system",
+          "text": "OpenAI Realtime SIP intake accepted and connected to PiShield voice controller.",
+          "occurredAt": "2026-04-23T17:55:36.796Z"
+        },
+        {
+          "stepKey": "emergency_check",
+          "speaker": "caller",
+          "text": "Caller said they are having trouble breathing and need an ambulance right now.",
+          "confidence": 0.95,
+          "occurredAt": "2026-04-23T17:55:36.803Z"
+        }
+      ],
+      "handoffSummary": "Emergency redirect: yes\nCallback info: +14045550199; caller name: not safely captured\nReason captured: Caller said they are having trouble breathing and need an ambulance right now.\nIntake status: intentionally stopped before normal legal intake for caller safety\nTransfer status: openai_realtime_sip\nRecommended next action: Emergency redirect. Intake was intentionally stopped and caller was instructed to call 911 immediately.\nBoundary: PiShield instructed the caller to hang up and call 911 immediately. No legal advice or medical advice was provided.",
+      "decisionOutcome": "emergency_redirect",
+      "fitLevel": "urgent_review",
+      "startedAt": "2026-04-23T17:55:36.796Z",
+      "updatedAt": "2026-04-23T17:55:36.803Z",
+      "completedAt": "2026-04-23T17:55:36.803Z"
+    }
+  ],
+  "workflowRuns": [],
+  "workflowEvents": [],
+  "messageEvents": [
+    {
+      "id": "e09026af-dfbe-429a-909b-a26f2fb5f229",
+      "organizationId": "00000000-0000-0000-0000-000000000001",
+      "officeId": "00000000-0000-0000-0000-000000000011",
+      "channel": "internal_note",
+      "direction": "inbound",
+      "body": "Emergency redirect: yes\nCallback info: +14045550199; caller name: not safely captured\nReason captured: Caller said they are having trouble breathing and need an ambulance right now.\nIntake status: intentionally stopped before normal legal intake for caller safety\nTransfer status: openai_realtime_sip\nRecommended next action: Emergency redirect. Intake was intentionally stopped and caller was instructed to call 911 immediately.\nBoundary: PiShield instructed the caller to hang up and call 911 immediately. No legal advice or medical advice was provided.",
+      "templateKey": "openai_realtime_emergency_redirect",
+      "providerMessageId": "openai-realtime-emergency:rtc_emergency_123",
+      "deliveredAt": "2026-04-23T17:55:36.803Z"
+    }
+  ],
+  "appointments": [],
+  "intakePackets": [],
+  "documentRequests": [],
+  "signatures": [],
+  "documents": [],
+  "auditEnvelopes": [
+    {
+      "id": "5d6c3055-8f16-47e3-a7cb-9c8d0560c0d9",
+      "category": "webhook",
+      "action": "openai.realtime.call.accepted",
+      "entityType": "voice_intake_session",
+      "entityId": "4acfbaa2-ec20-42a8-8e24-b3b750c107fd",
+      "occurredAt": "2026-04-23T17:55:36.796Z",
+      "actor": {
+        "actorType": "integration",
+        "actorLabel": "openai_realtime"
+      },
+      "context": {
+        "requestId": "4c62f19f-83db-49f3-be3f-989a19286bcd",
+        "correlationId": "a9e9bbca-6a11-439d-9640-728173f6e296",
+        "organizationId": "00000000-0000-0000-0000-000000000001",
+        "officeId": "00000000-0000-0000-0000-000000000011"
+      },
+      "changes": {
+        "status": "collecting"
+      },
+      "metadata": {
+        "callId": "rtc_emergency_123",
+        "fromPhone": "+14045550199",
+        "toPhone": "+14045550000",
+        "model": "gpt-realtime",
+        "sidebandEnabled": false
+      },
+      "hash": "91c172ed4e75eeeed1b94d1bbd72c37e4b0543685b506ddaef816373739215f6"
+    },
+    {
+      "id": "d10b55f9-a943-46df-8494-ede406fb21d7",
+      "category": "workflow",
+      "action": "voice_intake.emergency_redirect.handoff_created",
+      "entityType": "message_event",
+      "entityId": "e09026af-dfbe-429a-909b-a26f2fb5f229",
+      "occurredAt": "2026-04-23T17:55:36.803Z",
+      "actor": {
+        "actorType": "system",
+        "actorLabel": "openai_realtime_voice"
+      },
+      "context": {
+        "requestId": "fbcd7ce7-39e2-4c67-8618-de59e05546cb",
+        "correlationId": "654cf9ce-b313-4f22-9524-2879c63196dc",
+        "organizationId": "00000000-0000-0000-0000-000000000001",
+        "officeId": "00000000-0000-0000-0000-000000000011"
+      },
+      "changes": {
+        "channel": "internal_note",
+        "direction": "inbound",
+        "templateKey": "openai_realtime_emergency_redirect"
+      },
+      "metadata": {
+        "providerMessageId": "openai-realtime-emergency:rtc_emergency_123",
+        "callId": "rtc_emergency_123",
+        "reason": "Caller said they are having trouble breathing and need an ambulance right now."
+      },
+      "previousHash": "91c172ed4e75eeeed1b94d1bbd72c37e4b0543685b506ddaef816373739215f6",
+      "hash": "b840f4c10fb5edaadc61d3df65ba22c168a3c47e4e1146592d61afb228e817ed"
+    },
+    {
+      "id": "4a8f36f5-df3b-435f-aa87-94735a288b22",
+      "category": "workflow",
+      "action": "voice_intake.emergency_redirect",
+      "entityType": "voice_intake_session",
+      "entityId": "4acfbaa2-ec20-42a8-8e24-b3b750c107fd",
+      "occurredAt": "2026-04-23T17:55:36.803Z",
+      "actor": {
+        "actorType": "integration",
+        "actorLabel": "openai_realtime"
+      },
+      "context": {
+        "requestId": "80c6a9b9-ace4-472c-952d-0472928f4e33",
+        "correlationId": "527b6997-6939-4e75-a360-ef767447c99b",
+        "organizationId": "00000000-0000-0000-0000-000000000001",
+        "officeId": "00000000-0000-0000-0000-000000000011"
+      },
+      "changes": {
+        "status": "emergency_redirected",
+        "outcome": "emergency_redirect"
+      },
+      "metadata": {
+        "callId": "rtc_emergency_123",
+        "reason": "Caller said they are having trouble breathing and need an ambulance right now."
+      },
+      "previousHash": "b840f4c10fb5edaadc61d3df65ba22c168a3c47e4e1146592d61afb228e817ed",
+      "hash": "131f0802d45afaf2b7a090736f6366e67c13176c4225f6dfc6dec4b49be5ea38"
+    }
+  ],
+  "webhookDeliveries": [
+    {
+      "id": "24a62467-b94b-4396-b545-48be1bb7728b",
+      "organizationId": "00000000-0000-0000-0000-000000000001",
+      "officeId": "00000000-0000-0000-0000-000000000011",
+      "provider": "openai_realtime",
+      "eventType": "realtime.call.incoming",
+      "idempotencyKey": "evt_rtc_emergency_123",
+      "requestBody": {
+        "id": "evt_rtc_emergency_123",
+        "type": "realtime.call.incoming",
+        "data": {
+          "call_id": "rtc_emergency_123",
+          "sip_headers": [
+            {
+              "name": "From",
+              "value": "sip:+14045550199@twilio.example"
+            },
+            {
+              "name": "To",
+              "value": "sip:+14045550000@sip.api.openai.com"
+            }
+          ]
+        }
+      },
+      "signatureValid": true,
+      "deliveryStatus": "accepted",
+      "replayCount": 0,
+      "receivedAt": "2026-04-23T17:55:36.796Z"
+    }
+  ],
+  "adminSettings": {
+    "ringTimeoutSeconds": 30,
+    "missedCallThresholdSeconds": 18,
+    "quietHoursStartHour": 21,
+    "quietHoursEndHour": 8,
+    "officeHoursTimeZone": "America/New_York",
+    "officeHoursWeekdaysStart": "08:00",
+    "officeHoursWeekdaysEnd": "18:00",
+    "afterHoursAcknowledgementSms": "We just received your call and intake details. A XenTeck Shield PI intake specialist will follow up as soon as possible.",
+    "acknowledgementEmailSubject": "Your XenTeck Shield PI intake was received",
+    "acknowledgementEmailBody": "We received your intake and an intake specialist is reviewing it now. We will follow up as soon as possible."
+  },
+  "lastUpdatedAt": "2026-04-23T17:55:36.815Z"
+}

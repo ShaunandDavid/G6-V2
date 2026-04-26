@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1780" viewBox="0 0 1700 1780">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="9" stdDeviation="10" flood-color="#102624" flood-opacity="0.16"/></filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#344542"/></marker>
+</defs>
+<rect width="1700" height="1780" fill="#f4efe4"/>
+<rect x="44" y="38" width="1612" height="120" rx="36" fill="#104f43"/>
+<text x="850" y="82" text-anchor="middle" font-size="40" font-weight="900" fill="#fffaf0">OpenAI Realtime SIP Sequence</text>
+<text x="850" y="126" text-anchor="middle" font-size="23" font-weight="700" fill="#fffaf0">Realtime talks. PiShield controls safety, records, audit, and handoff.</text>
+<rect x="40" y="185" width="220" height="62" rx="40" fill="#092b2f" filter="url(#shadow)"/>
+<text x="150.0" y="216.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="800" fill="#fff7e8">Caller</text><line x1="150" y1="247" x2="150" y2="1565" stroke="#9aa7a1" stroke-width="3" stroke-dasharray="12 12" opacity="0.55"/>
+<rect x="310" y="185" width="220" height="62" rx="40" fill="#092b2f" filter="url(#shadow)"/>
+<text x="420.0" y="216.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="800" fill="#fff7e8">Twilio</text><line x1="420" y1="247" x2="420" y2="1565" stroke="#9aa7a1" stroke-width="3" stroke-dasharray="12 12" opacity="0.55"/>
+<rect x="590" y="185" width="220" height="62" rx="40" fill="#106b58" filter="url(#shadow)"/>
+<text x="700.0" y="216.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="800" fill="#fff7e8">OpenAI Realtime</text><line x1="700" y1="247" x2="700" y2="1565" stroke="#9aa7a1" stroke-width="3" stroke-dasharray="12 12" opacity="0.55"/>
+<rect x="900" y="185" width="220" height="62" rx="40" fill="#092b2f" filter="url(#shadow)"/>
+<text x="1010.0" y="216.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="800" fill="#fff7e8">apps/voice</text><line x1="1010" y1="247" x2="1010" y2="1565" stroke="#9aa7a1" stroke-width="3" stroke-dasharray="12 12" opacity="0.55"/>
+<rect x="1170" y="185" width="220" height="62" rx="40" fill="#092b2f" filter="url(#shadow)"/>
+<text x="1280.0" y="216.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="800" fill="#fff7e8">Postgres</text><line x1="1280" y1="247" x2="1280" y2="1565" stroke="#9aa7a1" stroke-width="3" stroke-dasharray="12 12" opacity="0.55"/>
+<rect x="1440" y="185" width="220" height="62" rx="40" fill="#092b2f" filter="url(#shadow)"/>
+<text x="1550.0" y="216.0" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="800" fill="#fff7e8">Staff/SMS</text><line x1="1550" y1="247" x2="1550" y2="1565" stroke="#9aa7a1" stroke-width="3" stroke-dasharray="12 12" opacity="0.55"/>
+<line x1="150" y1="330" x2="420" y2="330" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="285.0" y="300.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#344542">Call law firm number</text><line x1="420" y1="450" x2="420" y2="450" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="420.0" y="420.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#344542">Check hours / firm-first routing</text><line x1="420" y1="570" x2="700" y2="570" stroke="#106b58" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="560.0" y="540.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#106b58">SIP INVITE to OpenAI endpoint</text><line x1="700" y1="700" x2="1010" y2="700" stroke="#106b58" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="855.0" y="670.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#106b58">realtime.call.incoming webhook</text><line x1="1010" y1="820" x2="1280" y2="820" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1145.0" y="790.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#344542">Resolve tenant; store webhook + audit</text><line x1="1010" y1="945" x2="700" y2="945" stroke="#106b58" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="855.0" y="903.2" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#106b58">Accept call with safety instructions +</text>
+<text x="855.0" y="926.8000000000001" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#106b58">tools</text><line x1="1010" y1="1065" x2="700" y2="1065" stroke="#106b58" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="855.0" y="1035.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#106b58">Open sideband WebSocket</text><line x1="700" y1="1190" x2="150" y2="1190" stroke="#2f65a0" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="425.0" y="1160.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#2f65a0">Exact 911 boundary + emergency gate</text><line x1="700" y1="1320" x2="1010" y2="1320" stroke="#a63a3a" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="855.0" y="1290.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#a63a3a">If emergency: record_emergency_redirect</text><line x1="1010" y1="1435" x2="1280" y2="1435" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1145.0" y="1393.2" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#344542">Update voice session + audit; no normal</text>
+<text x="1145.0" y="1416.8" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#344542">lead</text><line x1="700" y1="1550" x2="1010" y2="1550" stroke="#344542" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="855.0" y="1520.0" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#344542">If no emergency: complete_pi_intake</text><line x1="1010" y1="1635" x2="1550" y2="1635" stroke="#2f65a0" stroke-width="5" marker-end="url(#arrow)"/>
+<text x="1280.0" y="1593.2" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#2f65a0">Staff handoff + SMS only after normal</text>
+<text x="1280.0" y="1616.8" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="800" fill="#2f65a0">intake</text><text x="850" y="1730" text-anchor="middle" font-size="25" font-weight="900" fill="#092b2f">First gate: emergency redirect. Second path: legal intake. Never blur them.</text>
+</svg>
