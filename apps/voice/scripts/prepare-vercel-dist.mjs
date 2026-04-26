@@ -19,6 +19,10 @@ await writeFile(
   path.join(distDir, "index.js"),
   'export { handleVoiceRequest } from "./apps/voice/src/index.js";\n',
 );
+await writeFile(
+  path.join(distDir, "index.d.ts"),
+  'export { handleVoiceRequest } from "./apps/voice/src/index.js";\n',
+);
 
 for (const filePath of await listJavaScriptFiles(distDir)) {
   const source = await readFile(filePath, "utf8");
