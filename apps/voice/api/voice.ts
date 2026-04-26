@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { handleVoiceRequest } from "../src/index";
+import { handleVoiceRequest } from "../dist/index.js";
 
 export default async function handler(
   request: IncomingMessage,

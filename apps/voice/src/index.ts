@@ -233,7 +233,10 @@ export async function handleVoiceRequest(
       `http://${request.headers.host ?? "localhost"}`,
     );
 
-    if (request.method === "GET" && url.pathname === "/health") {
+    if (
+      request.method === "GET" &&
+      (url.pathname === "/" || url.pathname === "/health")
+    ) {
       jsonResponse(response, 200, getHealthPayload());
       return;
     }
