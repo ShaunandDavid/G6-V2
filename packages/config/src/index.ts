@@ -168,6 +168,7 @@ const envSchema = z.object({
   VOICE_RELAY_PORT: z.coerce.number().int().positive().default(8787),
   VOICE_RELAY_PUBLIC_BASE_URL: z.url().optional(),
   VOICE_RELAY_FALLBACK_URL: z.url().optional(),
+  MAKE_POST_CALL_WEBHOOK_URL: z.url().optional(),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

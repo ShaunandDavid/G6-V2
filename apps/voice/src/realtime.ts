@@ -28,7 +28,7 @@ import {
   createIntegrationProviders,
   IntegrationProviderError,
 } from "@xenteck/integrations";
-import { createRequestContext } from "@xenteck/observability";
+import { createRequestContext, log } from "@xenteck/observability";
 import {
   buildVoiceStaffHandoff,
   classifyVoiceIntake,
@@ -342,6 +342,97 @@ function buildRealtimeTriageFactors(input: {
         : "Caller did not report existing counsel during intake.",
     },
   ] as const;
+}
+
+function mapIncidentTypeToMakeCaseType(incidentType: string): string {
+  const n = incidentType.toLowerCase();
+  if (n.includes("auto") || n.includes("car") || n.includes("motor") || n.includes("truck") || n.includes("vehicle")) return "auto_accident";
+  if (n.includes("slip") || n.includes("fall")) return "slip_and_fall";
+  if (n.includes("medical") || n.includes("malpractice")) return "medical_malpractice";
+  if (n.includes("wrongful") || n.includes("death")) return "wrongful_death";
+  if (n.includes("dog") || n.includes("bite")) return "dog_bite";
+  if (n.includes("premises")) return "premises_liability";
+  if (n.includes("product")) return "product_liability";
+  return "other";
+}
+
+async function dispatchMakePostCallWebhook(input: {
+  callId: string;
+  args: RealtimePiIntakeToolArguments;
+  session: VoiceIntakeSession;
+  decision: ReturnType<typeof classifyVoiceIntake>;
+}): Promise<void> {
+  const webhookUrl = getAppEnv().MAKE_POST_CALL_WEBHOOK_URL;
+  if (!webhookUrl) return;
+
+  const { callId, args, session, decision } = input;
+  const baseUrl = getAppEnv().VOICE_RELAY_PUBLIC_BASE_URL ?? "";
+
+  const payload = {
+    call_id: session.id,
+    twilio_sid: session.callSid,
+    started_at: session.startedAt,
+    ended_at: session.completedAt ?? new Date().toISOString(),
+    duration_seconds: 0,
+    caller: {
+      phone: session.fromPhone,
+      name: args.callerFullName,
+      email: "",
+    },
+    intake: {
+      case_type: mapIncidentTypeToMakeCaseType(args.incidentType),
+      incident_date: args.incidentDate ?? "",
+      injuries: args.injuryDescription,
+      treatment_status: args.treatmentStarted ? "ER_only" : "none",
+      fault_party: "unclear",
+      fault_party_insurance: "",
+      police_report: args.policeReportExists ?? false,
+      prior_attorney_contact: args.attorneyInvolved,
+      statute_clock_days_remaining: 0,
+    },
+    qualification: {
+      qualified: decision.fitLevel === "urgent_review" || decision.fitLevel === "likely_qualified",
+      score: getRealtimeQualificationScore(decision.fitLevel),
+      reasons: [] as string[],
+    },
+    outcome: {
+      transferred: false,
+      voicemail: false,
+      completed_intake: true,
+    },
+    transcript_summary: args.shortFreeformSummary,
+    transcript_url: baseUrl ? `${baseUrl}/transcripts/${callId}` : "",
+    recording_url: "",
+  };
+
+  const attemptPost = async () => {
+    const res = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      throw new Error(`Make webhook returned ${res.status}`);
+    }
+  };
+
+  try {
+    await attemptPost();
+  } catch (firstError) {
+    log("warn", "voice.make_webhook.first_attempt_failed", {
+      callId,
+      error: firstError instanceof Error ? firstError.message : "unknown",
+    });
+    await new Promise<void>((resolve) => setTimeout(resolve, 5_000));
+    try {
+      await attemptPost();
+    } catch (secondError) {
+      log("warn", "voice.make_webhook.final_failure", {
+        callId,
+        error: secondError instanceof Error ? secondError.message : "unknown",
+      });
+    }
+  }
 }
 
 export function buildRealtimeVoiceInstructions(): string {
@@ -776,6 +867,8 @@ export async function completeRealtimePiIntake(input: {
   const args = realtimePiIntakeToolArgumentsSchema.parse(input.arguments);
   const now = new Date().toISOString();
   const collectedFields = buildCollectedFields(args);
+  const decision = classifyVoiceIntake({ fields: collectedFields, afterHours: true });
+  let isNewCompletion = false;
 
   const completion = await withWriteRepositories(async (repositories) => {
     const existingSession = await repositories.voiceIntakeSessions.getByCallSid(
@@ -798,10 +891,6 @@ export async function completeRealtimePiIntake(input: {
     }
 
     const { firstName, lastName } = splitName(args.callerFullName);
-    const decision = classifyVoiceIntake({
-      fields: collectedFields,
-      afterHours: true,
-    });
     const lead = buildLeadRecord({
       organizationId: existingSession.organizationId,
       officeId: existingSession.officeId,
@@ -960,6 +1049,7 @@ export async function completeRealtimePiIntake(input: {
       metadata: { callId: input.callId },
     });
 
+    isNewCompletion = true;
     return { leadId: storedLead.id, session: completedSession, handoffSummary };
   });
 
@@ -977,6 +1067,17 @@ export async function completeRealtimePiIntake(input: {
     callId: input.callId,
     handoffSummary: completion.handoffSummary,
   });
+
+  if (isNewCompletion) {
+    void dispatchMakePostCallWebhook({
+      callId: input.callId,
+      args,
+      session: completion.session,
+      decision,
+    }).catch(() => {
+      // Errors are logged inside dispatchMakePostCallWebhook
+    });
+  }
 
   return {
     ok: true,
